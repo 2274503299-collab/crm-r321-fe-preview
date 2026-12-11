@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM 前端板块预览</title>
+<meta name="claude:search" content="CRM 前端各板块的固定评审页：主题配色、订单列表行内进度、订单详情、售后弹窗，每个板块并排展示电脑和手机宽度截图。顶部有更新记录，评审人逐板块查看是否符合定版。类似设计评审看板。">
+<style>
+/* VOICE 冷静的评审台账
+   IDEA 设计评审墙：每板块一行，左电脑右手机
+   PICTURE 截图本身
+   COLOUR 白底、墨色 #1F2A44、主色 #2455EB，状态色取 THEME-SOFT v3
+   TYPE Inter + 系统中文；LAYOUT 单列，板块链接一行 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11151f);--ink:light-dark(#1F2A44,#E6EAF2);--sub:light-dark(#525E75,#A9B2C3);--line:light-dark(#E3EAF6,#2A3142);--card:light-dark(#F6F8FC,#171C28);--pri:light-dark(#2455EB,#7FA0FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px}h2{font-size:24px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.scroll a{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--pri);text-decoration:none;font-size:14px}
+.log{background:var(--card);border-radius:12px;padding:14px 18px;margin-top:12px}.log li{margin:2px 0;font-size:14px}
+section{border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.on{background:#E6F7F3;color:#0E7C66}.wait{background:#EDF0F5;color:#3D4657}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+figure{margin:0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+ul.pts{margin:8px 0 0;padding-left:20px;font-size:15px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="band">
+<h1>CRM 前端板块预览</h1>
+<div class="sub">r321 线 · 合成数据本地截图 · 未上线。每个板块左边是 1440 宽，右边是 390 宽。</div>
+<nav class="scroll"><a href="#theme">主题 v3</a><a href="#list">订单列表进度</a><a href="#detail">订单详情</a><a href="#aftersale">售后弹窗</a></nav>
+<div class="log"><b>更新记录</b><ul id="log"></ul></div>
+<div id="boards"></div>
+</div>
+<script>
+{
+const log=[["12-11 02:10","建立本页，收录 4 个板块。"]];
+const B=[
+{id:"theme",t:"主题 v3",s:"已合入 r321 线",on:1,pts:["七种订单阶段标签、进度点四态、发送失败 / 结果未知 / 排队中","文字对比度全部 ≥4.5:1，主按钮实底，尺寸未改"],rows:[["theme-1440","theme-390","状态样例"]]},
+{id:"list",t:"订单列表行内进度",s:"已合入 r321 线",on:1,pts:["订单号下只挂异常、售后、超时","进度列：四个点加阶段名，第二行写待审核、派送失败、售后中、先付款"],rows:[["list-1440","list-390","列表"]]},
+{id:"detail",t:"订单详情",s:"已合入 r321 线",on:1,pts:["标题行：订单号、阶段、标记","异常只写原因；竖向四步，每步时间与操作人，时区只写一次","先付款第 4 步为「无需回款」","金额两种写法并存，归财务线另改"],rows:[["detail-normal-1440","detail-normal-390","正常"],["detail-exception-1440","detail-exception-390","物流异常"],["detail-prepaid-1440","detail-prepaid-390","先付款"]]},
+{id:"aftersale",t:"售后弹窗",s:"组件已做，未接页面",on:0,pts:["三项必填；提交中防连点；失败保留内容","待接线：预填原单、三方任两方确认及进度（等后端）"],rows:[["aftersale-required-1440","aftersale-required-390","必填报错"],["aftersale-failed-1440","aftersale-failed-390","提交失败"]]}
+];
+document.getElementById("log").innerHTML=log.map(([d,x])=>`<li>${d} 北京时间　${x}</li>`).join("");
+document.getElementById("boards").innerHTML=B.map(b=>`<section id="${b.id}"><h2>${b.t}<span class="tag ${b.on?"on":"wait"}">${b.s}</span></h2><ul class="pts">${b.pts.map(p=>`<li>${p}</li>`).join("")}</ul>${b.rows.map(([a,m,c])=>`<div class="pair"><figure><img src="img/${a}.png" alt="${b.t} ${c} 1440 宽" loading="lazy"><figcaption>${c} · 1440</figcaption></figure><figure><img src="img/${m}.png" alt="${b.t} ${c} 390 宽" loading="lazy"><figcaption>${c} · 390</figcaption></figure></div>`).join("")}</section>`).join("");
+}
+</script></body></html>
